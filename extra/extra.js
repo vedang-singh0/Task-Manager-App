@@ -12,10 +12,11 @@ const res=await axios.get(`http://localhost:3000/login-Status`,{
         }
     } catch (error) {
         console.log("Error getting user login status",error)
-        
+       
     }
+    console.log("User logged in status",loggedIn);
     return loggedIn;
-}
+};
 
 console.log("User logged in status",loggedIn);
 
@@ -24,6 +25,9 @@ console.log("User logged in status",loggedIn);
 
 
 useEffect(() => {
-    userLoginStatus();
+    if(userLoginStatus()){
+        getUser();
+    }
     
-},[]);
+    
+},[user]);
