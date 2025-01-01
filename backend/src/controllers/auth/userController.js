@@ -69,6 +69,7 @@ export const loginUser = asyncHandler(async (_req, res) => {
     if(!userExists){
        return res.status(400).json({message: "User not found,sign up!"});
     }
+   
     //check if password matches
     const isMatch = await bcrypt.compare(password, userExists.password);
     if(!isMatch){
@@ -78,7 +79,7 @@ export const loginUser = asyncHandler(async (_req, res) => {
 const token = generateToken(userExists._id);
 if(userExists && isMatch){
     const {_id, name, email, role, photo, bio, isVerified} = userExists;
-    return res.cookie("token", token, {
+     res.cookie("token", token, {
         path: "/",
         httpOnly: true,
         maxAge: 30 * 24 * 60 * 60 * 1000, //30 days 
@@ -87,9 +88,15 @@ if(userExists && isMatch){
     });
 
     //send back user and token in the response to client
-     res.status(200).json({ _id, name, email, role, photo, bio, isVerified, token,});
-
+    return res.status(200).json({_id, name, email, role, photo, bio, isVerified, token});
 }
 else{
     return res.status(400).json({message: "Invalid emai or password"});
+}
 }); 
+//logout user
+
+export const logoutUser = asyncHandler(async (_req, res) => {
+    res.clearCookie("token");
+    res.status(200).json({message: "Logged out successfully"});
+});
