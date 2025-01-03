@@ -100,3 +100,46 @@ export const logoutUser = asyncHandler(async (_req, res) => {
     res.clearCookie("token");
     res.status(200).json({message: "Logged out successfully"});
 });
+
+export const getUser = asyncHandler(async (_req, _res) => {
+
+    const user = await User.findById(_req.user._id).select("-password");
+
+    if(user){
+        return _res.status(200).json(user);
+    }
+    else{
+        return _res.status(404).json({message: "User not found"});
+    }
+
+});
+
+export const updateUser = asyncHandler(async (_req, res) => {
+
+    const user = await User.findById(_req.user._id);
+
+    if(user){
+        user.name = _req.body.name || user.name;
+        user.photo = _req.body.photo || user.photo;
+        user.bio = _req.body.bio || user.bio;
+
+        if(_req.body.password){
+            user.password = _req.body.password;
+        }
+
+        const updated = await user.save();
+
+       res.status(200).json({
+            _id: updated._id,
+            name: updated.name,
+            email: updated.email,
+            role: updated.role,
+            photo: updated.photo,
+            bio: updated.bio,
+            isVerified: updated.isVerified,
+        });
+       }
+       else{
+           res.status(404).json({message: "User not found"});
+       }
+    });
