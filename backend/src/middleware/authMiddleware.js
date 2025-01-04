@@ -26,7 +26,7 @@ export const protect = asyncHandler(async (req, res, next) => {
         } 
     });
 
-
+// Admin
  export const adminMiddleware = asyncHandler(async (req, res, next) => {
        if(req.user && req.user.role === "admin"){
            next();
@@ -34,3 +34,26 @@ export const protect = asyncHandler(async (req, res, next) => {
        }
        res.status(403).json({message: "Only admins can do this"});
     });
+
+    //creator
+export const creatorMiddleware = asyncHandler(async (req, res, next) => {
+    if(req.user &&
+       req.user.role === "creator"&&
+       req.user &&
+       req.user.role === "admin"){
+        next();
+        return;
+    }
+    res.status(403).json({message: "Only creators can do this"});
+
+});
+
+//verify
+
+export const verify = asyncHandler(async (req, res, next) => {
+    if(req.user && req.user.isVerified){
+        next();
+        return;
+    }
+    res.status(403).json({message: "Only verified users can do this"});
+});
