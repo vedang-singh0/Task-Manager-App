@@ -3,9 +3,74 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Email Verification</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+        }
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .color-primary {
+            color: #4CAF50; /* Adjust the primary color as needed */
+        }
+        .btn-link {
+            display: inline-block;
+            background-color: #4CAF50;
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .btn-link:hover {
+            background-color: #45a049;
+        }
+        hr {
+            border: 0;
+            border-top: 1px solid #ccc;
+            margin: 20px 0;
+        }
+        p {
+            margin: 15px 0;
+        }
+        small {
+            font-size: 0.9rem;
+            color: #555;
+        }
+    </style>
 </head>
 <body>
-    <h1>This is a test mail for the email verification. Please click the link below to verify your email address.</h1>
+    <div class="container">
+        <img src="" alt="Logo" style="max-width: 150px; margin-bottom: 20px;">
+        <h2 class="color-primary">{{subject}}</h2>
+        <hr />
+        <p>Hello {{name}},</p>
+        <p>Please use the URL below to verify your account. This link is valid for 24 hours:</p>
+        <a href="{{link}}" class="btn-link">Verify Account</a>
+        <p>
+            If you didn't create an account, you can ignore this email.
+        </p>
+        <hr />
+        <p>Regards,</p>
+        <p>Team <b>Plan-IT</b></p>
+        <div>
+            <p style="font-size: 0.9rem;">
+                If you’re having trouble clicking the "Verify Account" button, copy and paste the URL below into your web browser:
+                <br>
+                <a href="{{link}}">{{link}}</a>
+            </p>
+        </div>
+    </div>
 </body>
 </html>

@@ -49,3 +49,16 @@ export const userLoginStatus = asyncHandler(async (req, res) => {
         return res.status(401).json(false);
     }
 });
+
+
+
+
+
+
+//emailkVerification.handlebars
+<h1 style="font-family: Arial, sans-serif;">Hello, {{name}}!</h1>
+<p style="font-family: Arial, sans-serif;">Please click the link below to verify your email:</p>
+<a href="{{link}}" style="color: #007bff;">Verify Email</a>
+
+
+

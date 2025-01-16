@@ -1,5 +1,6 @@
 import jwt from 'jsonwebtoken';
 
+
 //use id to generate token
 const generateToken = (id) => {
 
