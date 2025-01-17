@@ -8,7 +8,8 @@ import { registerUser,
             verifyEmail,
          verifyUser,
          forgotPassword,
-         resetPassword} from "../controllers/auth/userController.js";
+         resetPassword,
+         changePassword} from "../controllers/auth/userController.js";
 import { adminMiddleware,protect,creatorMiddleware } from "../middleware/authMiddleware.js";
 import { deleteUser, getAllUsers } from "../controllers/auth/adminController.js";
 
@@ -33,8 +34,15 @@ router.post("/verify-email/",protect,verifyEmail);
 router.post("/verify-user/:verificationToken",verifyUser);
 
 router.post("/reset-password/:resetPasswordToken",resetPassword);
+ 
+
 
 router.post("/forgot-password",forgotPassword);
+router.patch("/change-password",protect,changePassword);
+
+
+
+
                                                  
 //reset password
 
