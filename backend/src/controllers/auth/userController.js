@@ -199,6 +199,7 @@ export const verifyEmail = asyncHandler(async (_req, res) => {
         return res.status(500).json({ message: "Email could not be sent" });
     }
 });
+
 //verify user -->email verification
 export const verifyUser = asyncHandler(async (req, res) => {
     const{verificationToken}=req.params;
@@ -228,6 +229,7 @@ export const verifyUser = asyncHandler(async (req, res) => {
     await user.save();
     res.status(200).json({message: "User verified successfully"});
 });
+
     export const forgotPassword = asyncHandler(async (req, res) => {
         const { email } = req.body;
         if (!email) {
@@ -265,10 +267,10 @@ export const verifyUser = asyncHandler(async (req, res) => {
         const reply_to = "noreply@noreply.com";
          //ensure this matches the template name
         const name = user.name;
-        const url = resetLink;
+        const link = resetLink;
 
         try {
-            await sendEmail(subject, send_to,send_from,template, reply_to,   name, url);
+            await sendEmail(subject, send_to,send_from,template, reply_to,   name, link);
             res.status(200).json({ message: "Email sent successfully" });
         } catch (error) {
             console.log("Error sending email", error);
@@ -277,3 +279,34 @@ export const verifyUser = asyncHandler(async (req, res) => {
         }
 
     });
+
+
+export const resetPassword = asyncHandler(async (req, res) => {
+    const {resetPasswordToken}= req.params;
+    const {password}= req.body;
+
+    if(!password){
+        return res.status(400).json({message: "password is required"});
+     }
+
+    //hash the reset token
+    const hashedToken= hashToken(resetPasswordToken);
+
+    //check if token exists and still valid
+    const userToken = await Token.findOne({
+        passwordResetToken: hashedToken,
+
+        expiresAt:{$gt:Date.now()},
+    });
+    if(!userToken){
+        return res.status(400).json({message:"Invalid or expired reset token"})
+    }
+    const user = await User.findById(userToken.userId);
+
+    user.password = password;
+    await user.save();
+
+    res.status(200).json({message:"Password reset successfully"});
+
+});
+
