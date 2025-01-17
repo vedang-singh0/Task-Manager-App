@@ -4,6 +4,7 @@ import cors from 'cors';
 import  connect  from "./src/db/connect.js";
 import cookieParser from "cookie-parser";
 import fs from "node:fs";
+import errorHandler from './src/helpers/errorHandler.js';
 
 dotenv.config();
 const port = process.env.PORT || 8000;
@@ -18,6 +19,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 
+app.use(errorHandler);
 
 const routeFiles = fs.readdirSync("./src/routes");
  routeFiles.forEach((file)=> {
