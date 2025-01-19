@@ -7,7 +7,8 @@ import { useUserContext } from "@/context/userContext";
   const{name,email,password}=userState;
   const[showPassword,setShowPassword]=React.useState(false);
   const togglerPassword=()=> setShowPassword(!showPassword);
-  return (<form className= "m-[2rem] px-10 py-14 rounded-lg bg-black w-full max-w-[520px]">
+  return (
+  <form className= "m-[2rem] px-10 py-14 rounded-lg bg-black w-full max-w-[520px]">
     <div className="relative z-10">
         <h1 className = "mb-2 text-center text-[1.35rem] font-medium text-[#999]">
 Register for an Account
