@@ -3,6 +3,7 @@ import React,{createContext, useEffect, useState,useContext} from "react";
 import toast from 'react-hot-toast';
 import axios from 'axios';
 import { config } from 'process';
+import { verify } from 'crypto';
 
 const UserContext= React.createContext();
  
@@ -126,7 +127,7 @@ useEffect(()=> {
    };
    loginStatusGetUser();
     },[]);
-    console.log("user",user);
+    
 
 const userLoginStatus= async() =>{
     let loggedIn=false;
@@ -148,6 +149,7 @@ const res=await axios.get(`${serverUrl}/api/v1/login-status`,{
     console.log("User logged in status",loggedIn);
     return loggedIn;   
 };
+
 const updateUser = async(e,data) =>{
     e.preventDefault();
    setLoading(true);    
@@ -172,9 +174,66 @@ withCredentials:true,
     
    }
 }
+
+const emailVerification = async() =>{
+    setLoading(true);
+    try {
+        const res = await axios.post(`${serverUrl}/api/v1/verify-email`,{},{
+            withCredentials:true,
+        });
+        
+        toast.success("Email sent Successfully");
+    } catch (error) {
+        console.log("Error sending email verification",error);
+        setLoading(false);
+        toast.error(error.response.data.message);
+    }
+}
+
+const verifyUser = async (token) => {
+ 
+
+  setLoading(true);
+  try {
+    const res = await axios.post(`${serverUrl}/api/v1/verify-user/${token}`, {}, {
+      withCredentials: true,
+    });
+    toast.success("User verified successfully");
+    getUser();
+    setLoading(false);
+    router.push("/");
+  } catch (error) {
+    console.error("Error verifying user:", error);
+    toast.error(error.response?.data?.message || "Verification failed");
+    setLoading(false);
+  }
+};
+
+const forgotPasswordEmail = async (email) => {
+    setLoading(true);
+    try {
+        const res= await axios.post(`${serverUrl}/api/v1/forgot-password`,{
+            email,
+        },
+    {
+        withCredentials:true,
+    });
+    toast.success("Please,Check you Email to change password!");
+    setLoading(false);
+
+   
+    } catch (error) {
+        console.log("Error sending forgot password email",error);
+        toast.error(error.response.data.message);
+        setLoading(false);
+    }
+};
+
+
+
     return(
         <UserContext.Provider value ={{
-            registerUser,userState,handlerUserInput,loginUser,logoutUser,userLoginStatus,user,updateUser,
+            registerUser,userState,handlerUserInput,loginUser,logoutUser,userLoginStatus,user,updateUser,emailVerification,verifyUser,forgotPasswordEmail,
         }}>
             {children}
         </UserContext.Provider>
