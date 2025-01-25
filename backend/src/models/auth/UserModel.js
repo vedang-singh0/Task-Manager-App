@@ -35,7 +35,7 @@ role:{
     enum: ["user", "admin","creator"],
     default: "user",
 },
-isVerfied:{
+isVerified:{
     type: Boolean,
     default: false,
 },

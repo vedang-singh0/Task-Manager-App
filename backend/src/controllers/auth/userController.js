@@ -156,7 +156,7 @@ export const verifyEmail = asyncHandler(async (_req, res) => {
     if (!user) {
         return res.status(404).json({ message: "User not found" });
     }
-    if (user.isVerfied) {
+    if (user.isVerified) {
         return res.status(400).json({ message: "User already verified" });
     }
 
@@ -221,11 +221,11 @@ export const verifyUser = asyncHandler(async (req, res) => {
 
     //find the user
     const user = await User.findById(userToken.userId);
-    if(user.isVerfied){
+    if(user.isVerified){
         return res.status(400).json({message: "User already verified"});
     }
     //update user
-    user.isVerfied=true;
+    user.isVerified=true;
     await user.save();
     res.status(200).json({message: "User verified successfully"});
 });

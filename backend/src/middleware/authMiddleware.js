@@ -49,7 +49,7 @@ export const creatorMiddleware = asyncHandler(async (req, res, next) => {
 });
 
 //verify
-
+z
 export const verify = asyncHandler(async (req, res, next) => {
     if(req.user && req.user.isVerified){
         next();
