@@ -68,7 +68,7 @@ router.push("/")
 }
 catch(error){
     console.log("Error logging in user", error)
-    toast.error(error.response.data.message)
+    toast.error(error.response?.data?.message)
     
 }};
 
@@ -229,11 +229,66 @@ const forgotPasswordEmail = async (email) => {
     }
 };
 
+const resetPassword = async(token,password)=>{
+    setLoading(true);
+
+
+    try {
+        const res= await axios.post(`${serverUrl}/api/v1/reset-password/${token}`,{
+            password,
+        },
+    {
+        withCredentials:true,
+    });
+
+    toast.success("Password reset successfully");
+    setLoading(false);
+
+    router.push("/login");
+    } catch (error) {
+        console.log("Error resetting password",error);
+        toast.error(error.response.data.message);
+        setLoading(false);
+        
+    }
+
+};
+
+
+const changePassword = async(currentPassword,newPassword)=>{
+    setLoading(true);
+
+    try {
+         const res= await axios.patch(`${serverUrl}/api/v1/change-password`,{currentPassword,newPassword},{
+            withCredentials:true,
+         });
+        toast.success("Password changed successfully");
+        setLoading(false);
+    } catch (error) {
+        
+        console.log("Error changing password",error);
+        toast.error("Invalid Current password");
+        setLoading(false);
+    }
+}
+
 
 
     return(
         <UserContext.Provider value ={{
-            registerUser,userState,handlerUserInput,loginUser,logoutUser,userLoginStatus,user,updateUser,emailVerification,verifyUser,forgotPasswordEmail,
+            registerUser,
+            userState,
+            handlerUserInput,
+            loginUser,
+            logoutUser,
+            userLoginStatus,
+            user,
+            updateUser,
+            emailVerification,
+            verifyUser,
+            forgotPasswordEmail,
+            resetPassword,
+            changePassword,
         }}>
             {children}
         </UserContext.Provider>

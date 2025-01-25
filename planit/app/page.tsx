@@ -2,6 +2,7 @@
 import{ useUserContext}  from "@/context/userContext";
 import useRedirect from "@/hooks/useUserRedirect";
 import { useState } from "react";
+import ChangePasswordForm from "./components/planit/ChangePasswordForm/ChangePasswordForm";
 export default function Home() {
   useRedirect("/login");
   const{logoutUser, user,handlerUserInput,userState ,updateUser, emailVerification}=useUserContext();
@@ -47,6 +48,7 @@ export default function Home() {
           </button>
           </form>}
       </section> 
+      <div><ChangePasswordForm/></div>
     </main>
   );
 }
