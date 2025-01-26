@@ -102,7 +102,7 @@ export const getUser = asyncHandler(async (_req, _res) => {
     if (user) {
         return _res.status(200).json(user);
     } else {
-        return _res.status(404).json({ message: "User not found" });
+        return _res.status(404).json({ message: "User not found!" });
     }
 });
 
@@ -131,7 +131,7 @@ export const updateUser = asyncHandler(async (_req, res) => {
             isVerified: updated.isVerified,
         });
     } else {
-        res.status(404).json({ message: "User not found" });
+        res.status(404).json({ message: "User not found!" });
     }
 });
 

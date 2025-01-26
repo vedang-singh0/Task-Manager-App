@@ -49,6 +49,12 @@ const registerUser = async (e) => {
         
     }
 };
+const handlerUserInput=(name) => (e) => {
+    const value = e.target.value;
+    setUserState((prevState) => ({
+        ...prevState,[name]:value,
+    }))
+};
  
 const loginUser = async(e)=>{  
     e.preventDefault();
@@ -110,12 +116,7 @@ const getUser= async ()=>{
     }
 }
 
-const handlerUserInput=(name) => (e) => {
-    const value = e.target.value;
-    setUserState((prevState) => ({
-        ...prevState,[name]:value,
-    }))
-};
+
 
 useEffect(()=> {
   const loginStatusGetUser = async()=>{
